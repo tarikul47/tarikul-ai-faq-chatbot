@@ -1,0 +1,31 @@
+/* Chat box (used inside the floating window and by the [ai_faq_chatbot] shortcode). */
+.afcd { max-width: 420px; border: 1px solid #d0d7de; border-radius: 10px; padding: 12px; background: #fff; font: 15px/1.5 system-ui, sans-serif; }
+.afcd__log { height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+.afcd__msg { margin: 0; padding: 8px 12px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; }
+.afcd__msg--user { align-self: flex-end; background: #0f6b66; color: #fff; }
+.afcd__msg--bot { align-self: flex-start; background: #eef1f4; color: #1a2332; }
+.afcd__form { display: flex; gap: 8px; margin-top: 8px; }
+.afcd__input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid #b6bec7; border-radius: 8px; }
+.afcd__send { padding: 8px 14px; border: 0; border-radius: 8px; background: #0f6b66; color: #fff; cursor: pointer; }
+.afcd__send:disabled { opacity: .6; cursor: default; }
+.afcd__note { margin: 8px 0 0; font-size: 12px; color: #5a6678; }
+
+/* Floating bubble: bottom right of every page. */
+.afcd-float { position: fixed; right: 20px; bottom: 20px; z-index: 99999; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font: 15px/1.5 system-ui, sans-serif; }
+.afcd-launcher { width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #0f6b66; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); transition: transform .15s ease, box-shadow .15s ease; }
+.afcd-launcher:hover { transform: scale(1.06); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+.afcd-launcher:focus-visible, .afcd-panel__close:focus-visible { outline: 3px solid #9ad7d2; outline-offset: 2px; }
+.afcd-panel { width: 360px; max-width: calc(100vw - 40px); background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 32px rgba(0, 0, 0, .28); }
+.afcd-panel[hidden] { display: none; }
+.afcd-panel__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #0f6b66; color: #fff; }
+.afcd-panel__title { font-weight: 600; }
+.afcd-panel__close { border: 0; background: transparent; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.afcd-panel .afcd { max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+.afcd-panel .afcd__log { height: 300px; }
+@media (max-width: 480px) {
+	.afcd-float { right: 12px; bottom: 12px; }
+	.afcd-panel .afcd__log { height: 55vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.afcd-launcher { transition: none; }
+}
